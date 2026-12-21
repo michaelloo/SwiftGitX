@@ -1,0 +1,15 @@
+{
+  "originHash" : "9adcbb722583f0270b663b74d0b88e67f947cd91a66ea9e106bd01d469b1f1dc",
+  "pins" : [
+    {
+      "identity" : "libgit2",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/michaelloo/libgit2.git",
+      "state" : {
+        "revision" : "c60ca30b0bf7289ad5e0e7ca19cda39a98296dbb",
+        "version" : "2.0.0"
+      }
+    }
+  ],
+  "version" : 3
+}

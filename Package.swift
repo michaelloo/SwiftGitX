@@ -20,14 +20,14 @@ let package = Package(
         )
     ],
     dependencies: [
-        .package(path: "../libgit2-spm")
+        .package(url: "https://github.com/michaelloo/libgit2.git", exact: "2.0.0")
     ],
     targets: [
         // Targets are the basic building blocks of a package, defining a module or a test suite.
         // Targets can depend on other targets in this package and products from dependencies.
         .target(
             name: "SwiftGitX",
-            dependencies: [.product(name: "libgit2", package: "libgit2-spm")]
+            dependencies: ["libgit2"]
         ),
         .testTarget(
             name: "SwiftGitXTests",
