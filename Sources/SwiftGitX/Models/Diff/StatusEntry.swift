@@ -121,12 +121,12 @@ extension StatusEntry.Status {
         (.indexRenamed, GIT_STATUS_INDEX_RENAMED),
         (.indexTypeChange, GIT_STATUS_INDEX_TYPECHANGE),
 
-        (.workingTreeNew, GIT_STATUS_WT_NEW),
-        (.workingTreeModified, GIT_STATUS_WT_MODIFIED),
-        (.workingTreeDeleted, GIT_STATUS_WT_DELETED),
-        (.workingTreeTypeChange, GIT_STATUS_WT_TYPECHANGE),
-        (.workingTreeRenamed, GIT_STATUS_WT_RENAMED),
-        (.workingTreeUnreadable, GIT_STATUS_WT_UNREADABLE),
+        (.workingTreeNew, GIT_STATUS_WORKDIR_NEW),
+        (.workingTreeModified, GIT_STATUS_WORKDIR_MODIFIED),
+        (.workingTreeDeleted, GIT_STATUS_WORKDIR_DELETED),
+        (.workingTreeTypeChange, GIT_STATUS_WORKDIR_TYPECHANGE),
+        (.workingTreeRenamed, GIT_STATUS_WORKDIR_RENAMED),
+        (.workingTreeUnreadable, GIT_STATUS_WORKDIR_UNREADABLE),
 
         (.ignored, GIT_STATUS_IGNORED),
         (.conflicted, GIT_STATUS_CONFLICTED)

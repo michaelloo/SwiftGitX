@@ -15,7 +15,14 @@ import libgit2
 /// You can also get an abbreviated version of the OID which is an 8-byte length hex string.
 public struct OID: LibGit2RawRepresentable {
     /// The zero (null) OID.
-    public static let zero: OID = .init(raw: git_oid(id: (0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)))
+    ///
+    /// libgit2 2.0 treats an all-zero `git_oid` without a type as invalid, so the zero OID is typed SHA1.
+    public static let zero: OID = .init(
+        raw: git_oid(
+            type: UInt8(GIT_OID_SHA1.rawValue),
+            id: (0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+        )
+    )
 
     /// The libgit2 git_oid struct that this OID wraps.
     let raw: git_oid

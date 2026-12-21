@@ -41,6 +41,14 @@ extension Repository {
             } else { nil }
         defer { git_object_free(headTreePointer) }
 
+        // Keep 1.x behaviour: diffing against the working tree must not write the index
+        // (libgit2 2.0 defaults to a best-effort stat refresh of the index).
+        var diffOptions = git_diff_options()
+        try git(operation: .diff) {
+            git_diff_options_init(&diffOptions, UInt32(GIT_DIFF_OPTIONS_VERSION))
+        }
+        diffOptions.update_index = GIT_INDEX_UPDATE_NONE
+
         // Get the diff object
         var diffPointer: OpaquePointer?
         defer { git_diff_free(diffPointer) }
@@ -48,11 +56,11 @@ extension Repository {
         let diffStatus: Int32 =
             switch diffOption {
             case .workingTree:
-                git_diff_index_to_workdir(&diffPointer, pointer, nil, nil)
+                git_diff_index_to_workdir(&diffPointer, pointer, nil, &diffOptions)
             case .index:
                 git_diff_tree_to_index(&diffPointer, pointer, headTreePointer, nil, nil)
             case [.workingTree, .index]:
-                git_diff_tree_to_workdir_with_index(&diffPointer, pointer, headTreePointer, nil)
+                git_diff_tree_to_workdir_with_index(&diffPointer, pointer, headTreePointer, &diffOptions)
             default:
                 throw SwiftGitXError(code: .error, category: .invalid, message: "Invalid diff option")
             }

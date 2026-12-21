@@ -23,8 +23,17 @@ extension Repository {
             git_status_options_init(&statusOptions, UInt32(GIT_STATUS_OPTIONS_VERSION))
         }
 
-        // Set the status options
-        statusOptions.flags = optionFlags.rawValue
+        // Set the status options. libgit2 2.0 split rename detection and index updates out of the flags.
+        statusOptions.flags = optionFlags.subtracting(.nonFlagOptions).rawValue
+
+        // Keep 1.x behaviour: no rename detection unless asked for (2.0 defaults to HEAD-to-index).
+        let renames = optionFlags.intersection([.renamesIndex, .renamesWorkingTree]).rawValue
+        statusOptions.renames = renames == 0 ? GIT_STATUS_RENAMES_NONE : git_status_renames_t(rawValue: renames)
+
+        // Keep 1.x behaviour: only write the index when asked (2.0 defaults to a best-effort update).
+        statusOptions.update_index = optionFlags.contains(.updateIndex)
+            ? GIT_INDEX_UPDATE_BEST_EFFORT
+            : GIT_INDEX_UPDATE_NONE
 
         // Get the status list
         let statusListPointer = try git(operation: .status) {
